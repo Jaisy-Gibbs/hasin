@@ -12,12 +12,10 @@ class BuilderMixin
 {
     /**
      * Add a relationship count / whereIn condition to the query.
-     *
-     * @return Closure
      */
     public function hasIn(): Closure
     {
-        return function ($relation, $operator = '>=', $count = 1, $boolean = 'and', Closure $callback = null): Builder {
+        return function ($relation, $operator = '>=', $count = 1, $boolean = 'and', ?Closure $callback = null): Builder {
             /** @var Builder $this */
             if (is_string($relation)) {
                 if (str_contains($relation, '.')) {
@@ -64,8 +62,6 @@ class BuilderMixin
      * Add nested relationship count / whereIn conditions to the query.
      *
      * Sets up recursive call to whereHas until we finish the nested relation.
-     *
-     * @return Closure
      */
     protected function hasInNested(): Closure
     {
@@ -95,8 +91,6 @@ class BuilderMixin
 
     /**
      * Add a relationship count / whereIn condition to the query with an "or".
-     *
-     * @return Closure
      */
     public function orHasIn(): Closure
     {
@@ -108,12 +102,10 @@ class BuilderMixin
 
     /**
      * Add a relationship count / whereIn condition to the query.
-     *
-     * @return Closure
      */
     public function doesntHaveIn(): Closure
     {
-        return function ($relation, $boolean = 'and', Closure $callback = null): Builder {
+        return function ($relation, $boolean = 'and', ?Closure $callback = null): Builder {
             /** @var Builder $this */
             return $this->hasIn($relation, '<', 1, $boolean, $callback);
         };
@@ -121,8 +113,6 @@ class BuilderMixin
 
     /**
      * Add a relationship count / whereIn condition to the query with an "or".
-     *
-     * @return Closure
      */
     public function orDoesntHaveIn(): Closure
     {
@@ -134,12 +124,10 @@ class BuilderMixin
 
     /**
      * Add a relationship count / whereIn condition to the query with where clauses.
-     *
-     * @return Closure
      */
     public function whereHasIn(): Closure
     {
-        return function ($relation, Closure $callback = null, $operator = '>=', $count = 1): Builder {
+        return function ($relation, ?Closure $callback = null, $operator = '>=', $count = 1): Builder {
             /** @var Builder $this */
             return $this->hasIn($relation, $operator, $count, 'and', $callback);
         };
@@ -149,26 +137,22 @@ class BuilderMixin
      * Add a relationship count / exists condition to the query with whereIn clauses.
      *
      * Also load the relationship with same condition.
-     *
-     * @return Closure
      */
     public function withWhereHasIn(): Closure
     {
-        return function ($relation, Closure $callback = null, $operator = '>=', $count = 1): Builder {
+        return function ($relation, ?Closure $callback = null, $operator = '>=', $count = 1): Builder {
             /** @var Builder $this */
             return $this->whereHasIn(Str::before($relation, ':'), $callback, $operator, $count)
-                ->with($callback ? [$relation => fn ($query) => $callback($query)] : $relation);
+                ->with($callback ? [$relation => fn($query) => $callback($query)] : $relation);
         };
     }
 
     /**
      * Add a relationship count / whereIn condition to the query with where clauses and an "or".
-     *
-     * @return Closure
      */
     public function orWhereHasIn(): Closure
     {
-        return function ($relation, Closure $callback = null, $operator = '>=', $count = 1): Builder {
+        return function ($relation, ?Closure $callback = null, $operator = '>=', $count = 1): Builder {
             /** @var Builder $this */
             return $this->hasIn($relation, $operator, $count, 'or', $callback);
         };
@@ -176,12 +160,10 @@ class BuilderMixin
 
     /**
      * Add a relationship count / whereIn condition to the query with where clauses.
-     *
-     * @return Closure
      */
     public function whereDoesntHaveIn(): Closure
     {
-        return function ($relation, Closure $callback = null): Builder {
+        return function ($relation, ?Closure $callback = null): Builder {
             /** @var Builder $this */
             return $this->doesntHaveIn($relation, 'and', $callback);
         };
@@ -189,12 +171,10 @@ class BuilderMixin
 
     /**
      * Add a relationship count / whereIn condition to the query with where clauses and an "or".
-     *
-     * @return Closure
      */
     public function orWhereDoesntHaveIn(): Closure
     {
-        return function ($relation, Closure $callback = null): Builder {
+        return function ($relation, ?Closure $callback = null): Builder {
             /** @var Builder $this */
             return $this->doesntHaveIn($relation, 'or', $callback);
         };
@@ -202,12 +182,10 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query.
-     *
-     * @return Closure
      */
     public function hasMorphIn(): Closure
     {
-        return function ($relation, $types, $operator = '>=', $count = 1, $boolean = 'and', Closure $callback = null): Builder {
+        return function ($relation, $types, $operator = '>=', $count = 1, $boolean = 'and', ?Closure $callback = null): Builder {
             /** @var Builder $this */
             if (is_string($relation)) {
                 $relation = $this->getRelationWithoutConstraints($relation);
@@ -244,8 +222,6 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query with an "or".
-     *
-     * @return Closure
      */
     public function orHasMorphIn(): Closure
     {
@@ -257,12 +233,10 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query.
-     *
-     * @return Closure
      */
     public function doesntHaveMorphIn(): Closure
     {
-        return function ($relation, $types, $boolean = 'and', Closure $callback = null): Builder {
+        return function ($relation, $types, $boolean = 'and', ?Closure $callback = null): Builder {
             /** @var Builder $this */
             return $this->hasMorphIn($relation, $types, '<', 1, $boolean, $callback);
         };
@@ -270,8 +244,6 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query with an "or".
-     *
-     * @return Closure
      */
     public function orDoesntHaveMorphIn(): Closure
     {
@@ -283,12 +255,10 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query with where clauses.
-     *
-     * @return Closure
      */
     public function whereHasMorphIn(): Closure
     {
-        return function ($relation, $types, Closure $callback = null, $operator = '>=', $count = 1): Builder {
+        return function ($relation, $types, ?Closure $callback = null, $operator = '>=', $count = 1): Builder {
             /** @var Builder $this */
             return $this->hasMorphIn($relation, $types, $operator, $count, 'and', $callback);
         };
@@ -296,12 +266,10 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query with where clauses and an "or".
-     *
-     * @return Closure
      */
     public function orWhereHasMorphIn(): Closure
     {
-        return function ($relation, $types, Closure $callback = null, $operator = '>=', $count = 1): Builder {
+        return function ($relation, $types, ?Closure $callback = null, $operator = '>=', $count = 1): Builder {
             /** @var Builder $this */
             return $this->hasMorphIn($relation, $types, $operator, $count, 'or', $callback);
         };
@@ -309,12 +277,10 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query with where clauses.
-     *
-     * @return Closure
      */
     public function whereDoesntHaveMorphIn(): Closure
     {
-        return function ($relation, $types, Closure $callback = null): Builder {
+        return function ($relation, $types, ?Closure $callback = null): Builder {
             /** @var Builder $this */
             return $this->doesntHaveMorphIn($relation, $types, 'and', $callback);
         };
@@ -322,12 +288,10 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship count / whereIn condition to the query with where clauses and an "or".
-     *
-     * @return Closure
      */
     public function orWhereDoesntHaveMorphIn(): Closure
     {
-        return function ($relation, $types, Closure $callback = null): Builder {
+        return function ($relation, $types, ?Closure $callback = null): Builder {
             /** @var Builder $this */
             return $this->doesntHaveMorphIn($relation, $types, 'or', $callback);
         };
@@ -335,8 +299,6 @@ class BuilderMixin
 
     /**
      * Add a basic where clause to a relationship query.
-     *
-     * @return Closure
      */
     public function whereRelationIn(): Closure
     {
@@ -353,8 +315,6 @@ class BuilderMixin
 
     /**
      * Add an "or where" clause to a relationship query.
-     *
-     * @return Closure
      */
     public function orWhereRelationIn(): Closure
     {
@@ -371,8 +331,6 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship condition to the query with a where clause.
-     *
-     * @return Closure
      */
     public function whereMorphRelationIn(): Closure
     {
@@ -385,8 +343,6 @@ class BuilderMixin
 
     /**
      * Add a polymorphic relationship condition to the query with an "or where" clause.
-     *
-     * @return Closure
      */
     public function orWhereMorphRelationIn(): Closure
     {
@@ -399,8 +355,6 @@ class BuilderMixin
 
     /**
      * Add the "hasin" condition whereIn clause to the query.
-     *
-     * @return Closure
      */
     protected function addHasInWhere(): Closure
     {
